@@ -1,0 +1,90 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: twiggy_genie
+      POSTGRES_USER: twiggy
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-twiggy_secret}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U twiggy -d twiggy_genie"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "5432:5432"
+
+  commerce-api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://twiggy:${POSTGRES_PASSWORD:-twiggy_secret}@postgres:5432/twiggy_genie
+      JWT_SECRET: ${JWT_SECRET:-change-this-in-production-to-a-long-random-secret}
+      TOKEN_TTL_HOURS: ${TOKEN_TTL_HOURS:-24}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gemini-2.0-flash}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      COMMERCE_API_URL: http://commerce-api:8000
+      MCP_SERVER_URL: http://mcp-server:8001/mcp
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:3000}
+      ORDER_SIMULATOR_ENABLED: ${ORDER_SIMULATOR_ENABLED:-true}
+      ORDER_SIMULATOR_INTERVAL_SECONDS: ${ORDER_SIMULATOR_INTERVAL_SECONDS:-12}
+      OSRM_BASE_URL: ${OSRM_BASE_URL:-https://router.project-osrm.org}
+      NOMINATIM_BASE_URL: ${NOMINATIM_BASE_URL:-https://nominatim.openstreetmap.org}
+      RAZORPAY_KEY_ID: ${RAZORPAY_KEY_ID:-}
+      RAZORPAY_KEY_SECRET: ${RAZORPAY_KEY_SECRET:-}
+      RAZORPAY_WEBHOOK_SECRET: ${RAZORPAY_WEBHOOK_SECRET:-}
+    command: ["sh", "-c", "python -m backend.scripts.seed_db && uvicorn backend.app.main:app --host 0.0.0.0 --port 8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "8000:8000"
+
+  mcp-server:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      commerce-api:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://twiggy:${POSTGRES_PASSWORD:-twiggy_secret}@postgres:5432/twiggy_genie
+      JWT_SECRET: ${JWT_SECRET:-change-this-in-production-to-a-long-random-secret}
+      COMMERCE_API_URL: http://commerce-api:8000
+    command: ["uvicorn", "backend.mcp_server.server:app", "--host", "0.0.0.0", "--port", "8001"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "8001:8001"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    restart: unless-stopped
+    depends_on:
+      - commerce-api
+    environment:
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:

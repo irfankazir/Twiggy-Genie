@@ -1,0 +1,186 @@
+{
+  "aloo paratha": {
+    "source": "wikipedia:Aloo paratha",
+    "url": "/images/dishes/aloo-paratha.jpg"
+  },
+  "bhel puri": {
+    "source": "local-generated",
+    "url": "/images/cuisine-street-food.jpg"
+  },
+  "butter chicken": {
+    "source": "wikipedia:Butter chicken",
+    "url": "/images/dishes/butter-chicken.jpg"
+  },
+  "chettinad chicken": {
+    "source": "wikipedia:Chicken Chettinad",
+    "url": "/images/dishes/chettinad-chicken.jpg"
+  },
+  "chicken kathi roll": {
+    "source": "wikipedia:Kati roll",
+    "url": "/images/dishes/chicken-kathi-roll.jpg"
+  },
+  "chilli paneer": {
+    "source": "wikipedia:Chilli paneer",
+    "url": "/images/dishes/chilli-paneer.png"
+  },
+  "chocolate brownie": {
+    "source": "local-generated",
+    "url": "/images/cuisine-desserts.jpg"
+  },
+  "chole bhature": {
+    "source": "wikipedia:Chole bhature",
+    "url": "/images/dishes/chole-bhature.jpg"
+  },
+  "crab masala": {
+    "source": "wikipedia:Crab curry",
+    "url": "/images/dishes/crab-masala.jpg"
+  },
+  "dabeli": {
+    "source": "wikipedia:Dabeli",
+    "url": "/images/dishes/dabeli.jpg"
+  },
+  "dal makhani": {
+    "source": "wikipedia:Dal makhani",
+    "url": "/images/dishes/dal-makhani.jpg"
+  },
+  "egg biryani": {
+    "source": "wikipedia:Biryani",
+    "url": "/images/dishes/egg-biryani.jpg"
+  },
+  "egg fried rice": {
+    "source": "wikipedia:Fried rice",
+    "url": "/images/dishes/egg-fried-rice.jpg"
+  },
+  "fish fry": {
+    "source": "wikipedia:Fish fry",
+    "url": "/images/dishes/fish-fry.jpg"
+  },
+  "fruit custard": {
+    "source": "wikipedia:Custard",
+    "url": "/images/dishes/fruit-custard.jpg"
+  },
+  "grilled chicken bowl": {
+    "source": "wikipedia:Grilled chicken",
+    "url": "/images/dishes/grilled-chicken-bowl.jpg"
+  },
+  "gulab jamun": {
+    "source": "local-generated",
+    "url": "/images/cuisine-desserts.jpg"
+  },
+  "hyderabadi chicken biryani": {
+    "source": "wikipedia:Hyderabadi biryani",
+    "url": "/images/dishes/hyderabadi-chicken-biryani.jpg"
+  },
+  "idli sambar": {
+    "source": "wikipedia:Idli",
+    "url": "/images/dishes/idli-sambar.jpg"
+  },
+  "jeera rice": {
+    "source": "wikipedia:Jeera rice",
+    "url": "/images/dishes/jeera-rice.jpg"
+  },
+  "kadai paneer": {
+    "source": "wikipedia:Kadai paneer",
+    "url": "/images/dishes/kadai-paneer.jpg"
+  },
+  "kung pao chicken": {
+    "source": "wikipedia:Kung Pao chicken",
+    "url": "/images/dishes/kung-pao-chicken.jpg"
+  },
+  "lemon rice": {
+    "source": "wikipedia:Chitranna",
+    "url": "/images/dishes/lemon-rice.jpg"
+  },
+  "masala dosa": {
+    "source": "local-generated",
+    "url": "/images/cuisine-south-indian.jpg"
+  },
+  "medu vada": {
+    "source": "wikipedia:Medu vada",
+    "url": "/images/dishes/medu-vada.jpg"
+  },
+  "millet khichdi": {
+    "source": "wikipedia:Khichdi (dish)",
+    "url": "/images/dishes/millet-khichdi.jpg"
+  },
+  "mutton biryani": {
+    "source": "wikipedia:Biryani",
+    "url": "/images/dishes/mutton-biryani.jpg"
+  },
+  "mysore masala dosa": {
+    "source": "local-generated",
+    "url": "/images/cuisine-south-indian.jpg"
+  },
+  "paneer biryani": {
+    "source": "wikipedia:Biryani",
+    "url": "/images/dishes/paneer-biryani.jpg"
+  },
+  "paneer butter masala": {
+    "source": "local-generated",
+    "url": "/images/cuisine-north-indian.jpg"
+  },
+  "paneer tikka salad": {
+    "source": "wikipedia:Paneer tikka",
+    "url": "/images/dishes/paneer-tikka-salad.jpg"
+  },
+  "pani puri": {
+    "source": "wikipedia:Panipuri",
+    "url": "/images/dishes/pani-puri.jpg"
+  },
+  "pav bhaji": {
+    "source": "wikipedia:Pav bhaji",
+    "url": "/images/dishes/pav-bhaji.jpg"
+  },
+  "peanut chikki": {
+    "source": "wikipedia:Chikki",
+    "url": "/images/dishes/peanut-chikki.jpg"
+  },
+  "prawn curry": {
+    "source": "wikipedia:Shrimp curry",
+    "url": "/images/dishes/prawn-curry.jpg"
+  },
+  "quinoa salad": {
+    "source": "local-generated",
+    "url": "/images/cuisine-healthy.jpg"
+  },
+  "rasmalai": {
+    "source": "wikipedia:Ras malai",
+    "url": "/images/dishes/rasmalai.jpg"
+  },
+  "rava upma": {
+    "source": "wikipedia:Upma",
+    "url": "/images/dishes/rava-upma.jpg"
+  },
+  "rogan josh": {
+    "source": "wikipedia:Rogan josh",
+    "url": "/images/dishes/rogan-josh.jpg"
+  },
+  "schezwan fried rice": {
+    "source": "wikipedia:Fried rice",
+    "url": "/images/dishes/schezwan-fried-rice.jpg"
+  },
+  "sprouts chaat": {
+    "source": "wikipedia:Chaat",
+    "url": "/images/dishes/sprouts-chaat.jpg"
+  },
+  "vada pav": {
+    "source": "wikipedia:Vada pav",
+    "url": "/images/dishes/vada-pav.jpg"
+  },
+  "veg dum biryani": {
+    "source": "wikipedia:Biryani",
+    "url": "/images/dishes/veg-dum-biryani.jpg"
+  },
+  "veg hakka noodles": {
+    "source": "wikipedia:Chow mein",
+    "url": "/images/dishes/veg-hakka-noodles.jpg"
+  },
+  "veg manchurian": {
+    "source": "wikipedia:Manchurian (dish)",
+    "url": "/images/dishes/veg-manchurian.jpg"
+  },
+  "veg thali (coastal)": {
+    "source": "wikipedia:Thali",
+    "url": "/images/dishes/veg-thali-coastal.jpg"
+  }
+}
