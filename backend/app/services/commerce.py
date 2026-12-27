@@ -169,6 +169,12 @@ def search_restaurants(
     dishes_by_rest = get_dishes_for_restaurants_cached(db, rest_ids)
 
     needle = query.strip().lower() if query and query.strip() else None
+    if needle:
+        needle = needle.replace("biriyani", "biryani")
+
+    dish_only = bool(needle and needle.startswith("dish:"))
+    if dish_only:
+        needle = needle[5:].strip()
     has_dish_filter = any(x is not None for x in (max_price, max_eta_minutes, min_spice, max_spice))
     must_have_safe_dish = has_dish_filter or effective_diet in ("veg", "jain", "eggetarian") or bool(profile.allergens)
 
@@ -189,7 +195,8 @@ def search_restaurants(
                 continue
             if max_eta_minutes is not None and (d["prep_minutes"] + travel_min) > int(max_eta_minutes):
                 continue
-            if needle and not rest_matches_query and needle not in d["name"].lower():
+            dish_name = d["name"].lower().replace("biriyani", "biryani")
+            if needle and (dish_only or not rest_matches_query) and needle not in dish_name:
                 continue
             val = validate_dish_for_user(
                 effective_diet,
@@ -202,7 +209,7 @@ def search_restaurants(
                 continue
             safe_dishes.append(d)
 
-        if needle and not rest_matches_query and not safe_dishes:
+        if needle and (dish_only or not rest_matches_query) and not safe_dishes:
             continue
         if must_have_safe_dish and not safe_dishes:
             continue

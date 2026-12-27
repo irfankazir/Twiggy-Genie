@@ -54,7 +54,7 @@ _NON_DISCOVERY_RE = re.compile(
 )
 
 _DISCOVERY_INTENT_RE = re.compile(
-    r"\b(find|show|suggest|recommend|list|search|discover|looking for|restaurants?|dishes?|food|meals?|dinner|lunch|breakfast|dessert|sweet|biryani|dosa|paneer|chaat|curry|chinese|south indian|north indian|seafood|street food|healthy)\b",
+    r"\b(find|show|suggest|recommend|list|search|discover|looking for|restaurants?|dishes?|food|meals?|dinner|lunch|breakfast|desserts?|sweet|biryani|dosa|idli|pizza|burger|noodles|pasta|samosa|paneer|chaat|curry|chinese|south indian|north indian|seafood|street food|healthy)\b",
     re.IGNORECASE,
 )
 
@@ -62,7 +62,7 @@ _CUISINE_KEYWORDS = [
     ("south indian", "South Indian"),
     ("north indian", "North Indian"),
     ("street food", "Street Food"),
-    ("biryani", "Biryani"),
+
     ("chinese", "Chinese"),
     ("dessert", "Desserts"),
     ("desserts", "Desserts"),
@@ -92,6 +92,7 @@ def _parse_simple_discovery_query(user_message: str, user_profile: dict[str, Any
     always go through the full LangGraph + LLM agent.
     """
     text = (user_message or "").strip()
+    text = re.sub(r"\bbiriyani\b", "biryani", text, flags=re.IGNORECASE)
     if not text or len(text) > 140:
         return None
     if _NON_DISCOVERY_RE.search(text):
@@ -124,6 +125,13 @@ def _parse_simple_discovery_query(user_message: str, user_profile: dict[str, Any
         args["dietary_preference"] = "vegan"
     elif re.search(r"\b(veg|vegetarian)\b", lower) and not re.search(r"\bnon[-\s]?veg\b", lower):
         args["dietary_preference"] = "veg"
+
+    dish_match = re.search(
+        r"\b(biryani|dosa|idli|pizza|burger|noodles|pasta|samosa|paneer|chaat|curry)\b",
+        lower,
+    )
+    if dish_match:
+        args["query"] = "dish:" + dish_match.group(1)
 
     for kw, canonical in _CUISINE_KEYWORDS:
         if kw in lower:
