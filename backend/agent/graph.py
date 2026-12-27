@@ -378,7 +378,8 @@ async def run_genie_turn(
         return
 
     # Fast deterministic path for unambiguous discovery queries (still uses real MCP search_restaurants!)
-    discovery = _parse_simple_discovery_query(user_message, user_profile)
+    # Route food discovery through the AI agent for contextual relevance.
+    discovery = None
     if discovery is not None:
         search_args = discovery["args"]
         extra_allergens = discovery["extra_allergens"]
@@ -598,11 +599,11 @@ async def run_genie_turn(
             await out_queue.put({"event": "tool_end", "data": trace})
 
             if name in ("search_restaurants", "get_menu"):
-                extracted = _extract_recommendations(name, res)
-                if extracted:
-                    recommendations.clear()
-                    recommendations.extend(extracted)
-                    await out_queue.put({"event": "recommendations", "data": {"items": extracted}})
+                if status_str == "ok":
+                    extracted = _extract_recommendations(name, res)
+                    for dish in extracted:
+                        if dish not in recommendations:
+                            recommendations.append(dish)
             if name == "add_to_cart" and status_str == "ok":
                 cart_updated = True
             if name == "preview_order" and status_str == "ok" and isinstance(res, dict):
@@ -705,6 +706,32 @@ async def run_genie_turn(
                 f"₹{float(order_preview.get('total', 0)):.2f}, which exceeds **₹2,000**. "
                 "Please provide an additional explicit acknowledgement before I place the order."
             )
+
+    # Display only verified dishes mentioned in the final response.
+    def normalize_food_text(value):
+        return " ".join(str(value or "").casefold().split())
+
+    response_text = normalize_food_text(final_text)
+    matched_recommendations = []
+
+    for dish in recommendations:
+        dish_name = normalize_food_text(dish.get("name"))
+        restaurant_name = normalize_food_text(dish.get("restaurant_name"))
+
+        if not dish_name or dish_name not in response_text:
+            continue
+
+        if restaurant_name and restaurant_name not in response_text:
+            continue
+
+        matched_recommendations.append(dish)
+
+    recommendations[:] = matched_recommendations[:6]
+
+    yield {
+        "event": "recommendations",
+        "data": {"items": recommendations},
+    }
 
     # Stream final text progressively in crisp chunks
     words = final_text.split(" ")
