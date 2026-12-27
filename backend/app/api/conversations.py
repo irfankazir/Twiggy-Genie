@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from typing import List
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -22,6 +23,7 @@ from backend.app.schemas.schemas import (
 )
 
 router = APIRouter(prefix="/api", tags=["Conversations & Genie Chat"])
+logger = logging.getLogger(__name__)
 
 
 def _ensure_conversation(db: Session, user_id: str, conv_id: str | None, first_message: str) -> Conversation:
@@ -210,6 +212,7 @@ async def chat_stream(
                     yield {"event": "done", "data": json.dumps(d, default=str)}
                 else:
                     yield {"event": evt["event"], "data": json.dumps(evt["data"], default=str)}
+
         except LLMConfigError as exc:
             err_msg = str(exc)
             with SessionLocal() as sdb:
@@ -228,11 +231,16 @@ async def chat_stream(
                 "event": "error",
                 "data": json.dumps({"code": "llm_not_configured", "message": err_msg}),
             }
-        except Exception as exc:
-            err_msg = f"Genie encountered an error while processing your request: {exc}"
+
+        except Exception:
+            logger.exception("Genie agent execution failed")
+
             yield {
                 "event": "error",
-                "data": json.dumps({"code": "agent_error", "message": err_msg}),
+                "data": json.dumps({
+                    "code": "agent_error",
+                    "message": "Genie encountered an error. Please try again.",
+                }),
             }
 
     return EventSourceResponse(
